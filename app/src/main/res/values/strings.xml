@@ -16,11 +16,12 @@
     <string name="something_went_wrong">Something went wrong</string>
     <string name="undo">Undo</string>
     <string name="one_bookmark_deleted">1 bookmark deleted</string>
-    <string name="bookmark_folder_lone">Your bookmark folder is feeling a bit lonely :(</string>
+    <string name="no_bookmarks_yet">"No bookmarks yet. "</string>
     <string name="back">Back</string>
     <string name="item_details">Item Details</string>
     <string name="error_message">Error message</string>
     <string name="system">System</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
+    <string name="bookmark_folder_lone_hint">Save what you like, and it will appear here</string>
 </resources>
