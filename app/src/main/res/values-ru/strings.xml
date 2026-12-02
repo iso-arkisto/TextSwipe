@@ -17,11 +17,12 @@
     <string name="something_went_wrong">Что-то пошло не так</string>
     <string name="undo">Отменить</string>
     <string name="one_bookmark_deleted">1 закладка удалена</string>
-    <string name="bookmark_folder_lone">Вашей папке с закладками немного одиноко :(</string>
+    <string name="no_bookmarks_yet">Закладок пока нет.</string>
     <string name="back">Назад</string>
     <string name="item_details">Подробнее</string>
     <string name="error_message">Текст ошибки</string>
     <string name="system">Как в системе</string>
     <string name="light">Светлая</string>
     <string name="dark">Темная</string>
+    <string name="bookmark_folder_lone_hint">Сохраняйте понравившееся, и оно появится здесь</string>
 </resources>
