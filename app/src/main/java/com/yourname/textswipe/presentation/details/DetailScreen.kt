@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -30,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.yourname.textswipe.R
 import com.yourname.textswipe.domain.model.FeedItem
+import com.yourname.textswipe.presentation.components.BookmarkButton
 import com.yourname.textswipe.presentation.feed.components.ForumPostCard
 import com.yourname.textswipe.presentation.feed.components.ItemCard
 import com.yourname.textswipe.presentation.feed.components.QuoteCard
@@ -69,13 +68,10 @@ fun DetailScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = viewModel::toggleBookmark) {
-                        Icon(
-                            imageVector = if(isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                            contentDescription = if(isBookmarked) stringResource(R.string.remove_from_bookmarks) else stringResource(R.string.save_to_bookmarks),
-                            tint = MaterialTheme.colorScheme.primary
-                        )
-                    }
+                    BookmarkButton(
+                        onClick = viewModel::toggleBookmark,
+                        isBookmarked = isBookmarked
+                    )
                 }
             )
         },
