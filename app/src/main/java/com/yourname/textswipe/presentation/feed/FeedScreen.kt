@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -24,9 +22,12 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.yourname.textswipe.R
 import com.yourname.textswipe.domain.model.FeedItem
+import com.yourname.textswipe.presentation.components.BookmarkButton
 import com.yourname.textswipe.presentation.feed.components.ForumPostCard
 import com.yourname.textswipe.presentation.feed.components.ItemCard
 import com.yourname.textswipe.presentation.feed.components.QuoteCard
@@ -93,18 +94,13 @@ fun FeedScreen(
                     }
 
                     feedItems.firstOrNull()?.let {
-                        IconButton(
-                            onClick = viewModel::toggleBookmark,
+                        BookmarkButton(
                             modifier = Modifier
-                                .align(Alignment.TopEnd)
                                 .padding(16.dp)
-                        ) {
-                            Icon(
-                                imageVector = if(isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                                contentDescription = if(isBookmarked) "Remove from bookmarks" else "Save to bookmarks",
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                        }
+                                .align(Alignment.TopEnd),
+                            onClick = viewModel::toggleBookmark,
+                            isBookmarked = isBookmarked
+                        )
 
                         IconButton(
                             onClick = onSearchClick,
@@ -114,13 +110,13 @@ fun FeedScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
+                                contentDescription = stringResource(R.string.search),
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
                 }
-                is FeedUiState.Error -> Text("Something went wrong")
+                is FeedUiState.Error -> Text(text = stringResource(R.string.something_went_wrong))
             }
         }
     }
