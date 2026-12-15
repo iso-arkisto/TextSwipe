@@ -7,5 +7,6 @@ fun FeedItem.toBookmarkTile(): BookmarkTile {
         is FeedItem.Text -> BookmarkTile(title, category.name, content, id)
         is FeedItem.Quote -> BookmarkTile(author.name, "Quotes", text, id)
         is FeedItem.ForumPost -> BookmarkTile(title, "Posts", text, id)
+        is FeedItem.Poll -> BookmarkTile(null, "Polls", question, id)
     }
 }
