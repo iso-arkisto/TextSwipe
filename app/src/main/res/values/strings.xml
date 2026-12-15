@@ -24,4 +24,7 @@
     <string name="light">Light</string>
     <string name="dark">Dark</string>
     <string name="bookmark_folder_lone_hint">Save what you like, and it will appear here</string>
+    <string name="your_answer">Your answer</string>
+    <string name="total_votes">Total Votes: %1$d</string>
+    <string name="source">Source: %1$s</string>
 </resources>
