@@ -32,4 +32,12 @@ sealed interface FeedItem {
         val imageUrls: List<String> = emptyList(),
         val sources: List<SourceLink>
     ) : FeedItem
+
+    data class Poll(
+        override val id: String = UUID.randomUUID().toString(),
+        val question: String,
+        val options: List<PollOption>,
+        val source: String? = null,
+        val totalVotes: Int? = null
+    ) : FeedItem
 }
