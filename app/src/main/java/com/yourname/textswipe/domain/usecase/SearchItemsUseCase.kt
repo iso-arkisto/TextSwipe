@@ -27,6 +27,9 @@ class SearchItemsUseCase @Inject constructor(
                         item.tags.any { it.contains(trimmedQuery, true) } ||
                                 listOf(item.category.name, item.platformCategory.name, item.title, item.text, item.author.username, item.platform.name).any { it?.contains(trimmedQuery, true) == true }
                     }
+                    is FeedItem.Poll -> {
+                        listOf(item.question, item.source).any { it?.contains(trimmedQuery, true) == true }
+                    }
                 }
             }.sortedBy { it.id }
 
