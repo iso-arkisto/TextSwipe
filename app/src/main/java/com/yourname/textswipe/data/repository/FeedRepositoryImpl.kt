@@ -8,6 +8,7 @@ import com.yourname.textswipe.domain.model.DefaultPlatformCategories.REDDIT_TIFU
 import com.yourname.textswipe.domain.model.DefaultPlatforms
 import com.yourname.textswipe.domain.model.FeedItem
 import com.yourname.textswipe.domain.model.ForumUser
+import com.yourname.textswipe.domain.model.PollOption
 import com.yourname.textswipe.domain.model.SourceLink
 import com.yourname.textswipe.domain.repository.FeedRepository
 import javax.inject.Inject
@@ -131,6 +132,26 @@ class FeedRepositoryImpl @Inject constructor() : FeedRepository {
                 title = "FML",
                 link = "https://www.fmylife.com/article/run-hide-fright_512522.html"
             ))
+        ),
+        FeedItem.Poll(
+            id = "poll_1",
+            question = "Would you rather be able to speak every language fluently, even if you couldn't read or write in any of them?",
+            options = listOf(
+                PollOption("yes", "Yes", 47),
+                PollOption("no", "No", 53)
+            ),
+            source = "willyoupressthebutton.com",
+            totalVotes = 59928
+        ),
+        FeedItem.Poll(
+            id = "poll_2",
+            question = "Would you rather be able to hear other people's thoughts, even if you can only hear what they are thinking about you?",
+            options = listOf(
+                PollOption("yes", "Yes", 73),
+                PollOption("no", "No", 27)
+            ),
+            source = "willyoupressthebutton.com",
+            totalVotes = 59010
         )
     )
 

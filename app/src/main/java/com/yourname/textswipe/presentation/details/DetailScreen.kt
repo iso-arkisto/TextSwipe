@@ -31,6 +31,7 @@ import com.yourname.textswipe.domain.model.FeedItem
 import com.yourname.textswipe.presentation.components.BookmarkButton
 import com.yourname.textswipe.presentation.feed.components.ForumPostCard
 import com.yourname.textswipe.presentation.feed.components.ItemCard
+import com.yourname.textswipe.presentation.feed.components.PollCard
 import com.yourname.textswipe.presentation.feed.components.QuoteCard
 import com.yourname.textswipe.presentation.feed.components.TextCard
 
@@ -105,6 +106,9 @@ fun DetailScreen(
 
                                 is FeedItem.ForumPost -> {
                                     ForumPostCard(item)
+                                }
+                                is FeedItem.Poll -> {
+                                    PollCard(item)
                                 }
                             }
                         }
